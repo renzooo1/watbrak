@@ -1,0 +1,18 @@
+id: connection-refused
+match: 'connect ECONNREFUSED (?<address>\S+):(?<port>\d+)'
+nl:
+  say: 'Je code kan geen verbinding maken met poort {port}, want daar luistert niemand.'
+  why: 'Vaak staat de server of database die je nodig hebt niet aan.'
+  like: 'Je belt een winkel, maar er is niemand om op te nemen.'
+  do:
+    - text: 'Kijk of er iets op die poort draait'
+      run: 'lsof -i :{port}'
+    - text: 'Start die server of database, of controleer het adres in je instellingen'
+en:
+  say: 'Your code can''t connect to port {port}, because nothing is listening there.'
+  why: 'Often the server or database you need isn''t running.'
+  like: 'You call a shop, but nobody is there to answer.'
+  do:
+    - text: 'See if something runs on that port'
+      run: 'lsof -i :{port}'
+    - text: 'Start that server or database, or check the address in your settings'

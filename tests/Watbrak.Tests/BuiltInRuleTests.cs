@@ -40,6 +40,14 @@ public class BuiltInRuleTests
     [InlineData("git-merge-conflict", "Git weet niet welke versie van src/my file.txt het moet bewaren.")]
     [InlineData("git-ssh-denied", "De server herkent je SSH-sleutel niet.")]
     [InlineData("git-no-upstream", "De branch feat staat alleen nog op jouw computer.")]
+    [InlineData("vite-already-running", "Vite draait al voor dit project, op http://localhost:5173/.")]
+    [InlineData("import-file-missing", "src/app.js importeert ./pryce.js, maar dat bestand is niet te vinden.")]
+    [InlineData("import-name-missing", "Je importeert getPryce uit src/price.js, maar dat zit er niet in.")]
+    [InlineData("node-export-missing", "Je importeert nope uit fs, maar dat zit er niet in.")]
+    [InlineData("require-in-module", "Dit bestand gebruikt require, maar het moet hier met import.")]
+    [InlineData("read-from-nothing", "Je code vraagt b op van iets dat leeg is (null).")]
+    [InlineData("connection-refused", "Je code kan geen verbinding maken met poort 5432, want daar luistert niemand.")]
+    [InlineData("git-workflow-scope", "Je push is geweigerd, want je login mag geen GitHub Actions-bestanden wijzigen.")]
     public void Log_is_explained_by_only_its_own_rule(string id, string say)
     {
         var finding = Assert.Single(Scan(File.ReadAllText(Path.Combine(LogDirectory, id + ".log"))));

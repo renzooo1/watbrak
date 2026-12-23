@@ -7,6 +7,7 @@ public sealed partial class LogScanner(IReadOnlyList<Rule> rules, Language langu
     private readonly HashSet<(string Id, string Say)> _seen = [];
     private readonly List<Finding> _findings = [];
     private int _lineNumber;
+    private bool _specific;
 
     public IReadOnlyList<Finding> Findings => _findings;
 
@@ -25,7 +26,12 @@ public sealed partial class LogScanner(IReadOnlyList<Rule> rules, Language langu
             }
         }
 
-        if (Suspect is null && LooksLikeError().IsMatch(line))
+        if (!_specific && SaysWhatIsWrong().IsMatch(line))
+        {
+            Suspect = line.Trim();
+            _specific = true;
+        }
+        else if (Suspect is null && LooksLikeError().IsMatch(line))
         {
             Suspect = line.Trim();
         }
@@ -36,6 +42,10 @@ public sealed partial class LogScanner(IReadOnlyList<Rule> rules, Language langu
 
     [GeneratedRegex(@"[\p{Cc}-[\t]]")]
     private static partial Regex ControlCharacters();
+
+    // "SyntaxError: ...", "[PARSE_ERROR] ...", "! [remote rejected] ..." say more than "Build failed in 3s"
+    [GeneratedRegex(@"\b[A-Za-z]*(Error|Exception)( \[\w+\])?: \S|\[[A-Z]+(_[A-Z]+)+\] \S|^\s*! \[")]
+    private static partial Regex SaysWhatIsWrong();
 
     [GeneratedRegex(@"(?<!\b0 )\b(error|fatal|failed|exception|denied|cannot)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex LooksLikeError();

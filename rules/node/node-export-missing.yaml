@@ -1,0 +1,16 @@
+id: node-export-missing
+match: 'The requested module ''(?<file>[^'']+)'' does not provide an export named ''(?<name>[^'']+)'''
+nl:
+  say: 'Je importeert {name} uit {file}, maar dat zit er niet in.'
+  why: 'Vaak een typefout, of het heet daar anders.'
+  like: 'Je bestelt een gerecht dat niet op de kaart staat.'
+  do:
+    - text: 'Zoek op hoe het in {file} heet'
+    - text: 'Pas de naam in je import aan'
+en:
+  say: 'You import {name} from {file}, but it isn''t in there.'
+  why: 'Often a typo, or it has another name there.'
+  like: 'You order a dish that isn''t on the menu.'
+  do:
+    - text: 'Look up the right name in {file}'
+    - text: 'Change the name in your import'

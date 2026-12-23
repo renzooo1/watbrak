@@ -1,0 +1,16 @@
+id: import-name-missing
+match: '\[MISSING_EXPORT\] "(?<name>[^"]+)" is not exported by "(?<file>[^"]+)"'
+nl:
+  say: 'Je importeert {name} uit {file}, maar dat zit er niet in.'
+  why: 'Vaak een typefout, of het heet daar anders.'
+  like: 'Je bestelt een gerecht dat niet op de kaart staat.'
+  do:
+    - text: 'Zoek in {file} hoe het daar heet, achter export'
+    - text: 'Pas de naam in je import aan'
+en:
+  say: 'You import {name} from {file}, but it isn''t in there.'
+  why: 'Often a typo, or it has another name there.'
+  like: 'You order a dish that isn''t on the menu.'
+  do:
+    - text: 'Look in {file} for the right name, after export'
+    - text: 'Change the name in your import'

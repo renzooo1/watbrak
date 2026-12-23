@@ -1,0 +1,14 @@
+id: import-file-missing
+match: '\[UNRESOLVED_IMPORT\] Could not resolve ''(?<file>\.[^'']*)'' in (?<from>\S+)'
+nl:
+  say: '{from} importeert {file}, maar dat bestand is niet te vinden.'
+  why: 'Vaak een typefout, of het bestand is verplaatst of hernoemd.'
+  like: 'Je belt aan bij een adres dat niet bestaat.'
+  do:
+    - text: 'Controleer de import in {from}, ook op hoofdletters'
+en:
+  say: '{from} imports {file}, but that file can''t be found.'
+  why: 'Often a typo, or the file was moved or renamed.'
+  like: 'You ring the bell at an address that doesn''t exist.'
+  do:
+    - text: 'Check the import in {from}, including upper and lower case'

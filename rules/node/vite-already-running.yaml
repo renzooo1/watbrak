@@ -1,0 +1,18 @@
+id: vite-already-running
+match: 'Found another Vite \w+ process for this project at (?<url>\S+) \(PID (?<pid>\d+)\)'
+nl:
+  say: 'Vite draait al voor dit project, op {url}.'
+  why: 'Vaak staat het nog aan in een ander terminalvenster.'
+  like: 'Je zet de tv aan, maar hij stond al aan in de andere kamer.'
+  do:
+    - text: 'Open {url} in je browser, want je site draait al'
+    - text: 'Wil je opnieuw beginnen? Kijk welk programma het is, en stop het in dat venster met Ctrl+C'
+      run: 'ps -p {pid}'
+en:
+  say: 'Vite is already running for this project, at {url}.'
+  why: 'Often it is still on in another terminal window.'
+  like: 'You turn on the TV, but it was already on in the other room.'
+  do:
+    - text: 'Open {url} in your browser, because your site is already running'
+    - text: 'Want to start again? See which program it is, and stop it in that window with Ctrl+C'
+      run: 'ps -p {pid}'

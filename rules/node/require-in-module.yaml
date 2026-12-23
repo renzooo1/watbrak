@@ -1,0 +1,16 @@
+id: require-in-module
+match: 'require is not defined in ES module scope'
+nl:
+  say: 'Dit bestand gebruikt require, maar het moet hier met import.'
+  why: 'Node leest het als ES-module, door .mjs of door "type": "module" in package.json.'
+  like: 'Je wilt met guldens betalen, maar de winkel neemt alleen euro''s aan.'
+  do:
+    - text: 'Vervang const x = require(''x'') door import x from ''x'''
+    - text: 'Moet het require blijven? Laat de bestandsnaam eindigen op .cjs'
+en:
+  say: 'This file uses require, but here it has to be import.'
+  why: 'Node reads it as an ES module, because of .mjs or "type": "module" in package.json.'
+  like: 'You want to pay with old coins, but the shop only takes new ones.'
+  do:
+    - text: 'Replace const x = require(''x'') with import x from ''x'''
+    - text: 'Must it stay require? Let the file name end in .cjs'

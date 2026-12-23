@@ -1,0 +1,2 @@
+SyntaxError: The requested module 'fs' does not provide an export named 'nope'
+    at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
