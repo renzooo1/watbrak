@@ -1,0 +1,16 @@
+id: read-from-nothing
+match: 'Cannot read properties of (?<nothing>null|undefined) \(reading ''(?<name>[^'']+)''\)'
+nl:
+  say: 'Je code vraagt {name} op van iets dat leeg is ({nothing}).'
+  why: 'Wat er vóór .{name} staat, heeft op dat moment geen waarde.'
+  like: 'Je wilt iets uit een la pakken, maar er staat geen kast.'
+  do:
+    - text: 'Zoek onder de fout de eerste regel met een bestand van jezelf'
+    - text: 'Kijk waarom de waarde vóór .{name} daar leeg is'
+en:
+  say: 'Your code asks for {name} of something that is empty ({nothing}).'
+  why: 'What comes before .{name} has no value at that moment.'
+  like: 'You want to take something from a drawer, but there is no cabinet.'
+  do:
+    - text: 'Below the error, find the first line with a file of your own'
+    - text: 'Find out why the value before .{name} is empty there'

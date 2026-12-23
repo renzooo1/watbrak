@@ -1,0 +1,3 @@
+✗ Build failed in 267ms
+error during build:
+  [MISSING_EXPORT] "getPryce" is not exported by "src/price.js".

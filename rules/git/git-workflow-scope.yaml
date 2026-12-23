@@ -1,0 +1,20 @@
+id: git-workflow-scope
+match: '! \[remote rejected\].*create or update workflow \S+ without \S+ scope'
+nl:
+  say: 'Je push is geweigerd, want je login mag geen GitHub Actions-bestanden wijzigen.'
+  why: 'Voor de map .github/workflows is het extra recht workflow nodig.'
+  like: 'Je hebt een sleutel van het gebouw, maar niet van de meterkast.'
+  do:
+    - text: 'Geef je login dat recht, als je met de GitHub CLI inlogt'
+      run: 'gh auth refresh -h github.com -s workflow'
+    - text: 'Push daarna opnieuw'
+      run: 'git push'
+en:
+  say: 'Your push was refused, because your login may not change GitHub Actions files.'
+  why: 'The .github/workflows folder needs the extra workflow permission.'
+  like: 'You have a key to the building, but not to the fuse box.'
+  do:
+    - text: 'Give your login that permission, if you log in with the GitHub CLI'
+      run: 'gh auth refresh -h github.com -s workflow'
+    - text: 'Then push again'
+      run: 'git push'

@@ -1,0 +1,4 @@
+error when starting dev server:
+  Plugin: vite:command-lock
+  Error: Found another Vite dev process for this project at http://localhost:5173/ (PID 5138).
+  Pass --bypass-lock to bypass this check.

@@ -1,0 +1,5 @@
+✗ Build failed in 3.91s
+error during build:
+  Build failed with 1 error:
+
+  [UNRESOLVED_IMPORT] Could not resolve './pryce.js' in src/app.js
