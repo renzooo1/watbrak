@@ -110,6 +110,8 @@ public sealed class CliTests : IDisposable
 
     [Theory]
     [InlineData("hello\nfatal: something odd\nerror: later", "Deze regel lijkt het belangrijkst:", "  fatal: something odd")]
+    [InlineData("Build failed in 3s\n  [PARSE_ERROR] Expected `}`", "Deze regel lijkt het belangrijkst:", "  [PARSE_ERROR] Expected `}`")]
+    [InlineData("start\nSyntaxError: Unexpected token", "Deze regel lijkt het belangrijkst:", "  SyntaxError: Unexpected token")]
     [InlineData("Build done\n0 errors\n0 failed", "Ik zie ook geen regel", "")]
     public void Unknown_error_is_admitted(string log, string message, string suspect)
     {
