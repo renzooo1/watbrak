@@ -1,0 +1,22 @@
+id: dotnet-type-missing
+match: 'error CS0246: The type or namespace name ''(?<name>[^'']+)'' could not be found'
+nl:
+  say: 'De compiler weet niet wat {name} is.'
+  why: 'Er mist een using-regel, pakket of projectverwijzing, of de naam is verkeerd gespeld.'
+  like: 'Iemand noemt een naam op een feestje en niemand weet wie dat is.'
+  do:
+    - text: 'Controleer de spelling en de using-regel bovenaan'
+    - text: 'Komt het uit NuGet? Voeg het pakket toe'
+      run: 'dotnet add package <naam>'
+    - text: 'Komt het uit je eigen project? Voeg een verwijzing toe'
+      run: 'dotnet add reference <project>'
+en:
+  say: 'The compiler doesn''t know what {name} is.'
+  why: 'A using line, package or project reference is missing, or the name is misspelled.'
+  like: 'Someone drops a name at a party and nobody knows who that is.'
+  do:
+    - text: 'Check the spelling and the using lines at the top'
+    - text: 'Is it from NuGet? Add the package'
+      run: 'dotnet add package <name>'
+    - text: 'Is it from your own project? Add a reference'
+      run: 'dotnet add reference <project>'

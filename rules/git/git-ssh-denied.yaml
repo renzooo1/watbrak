@@ -1,0 +1,22 @@
+id: git-ssh-denied
+match: 'Permission denied \(publickey'
+nl:
+  say: 'De server herkent je SSH-sleutel niet.'
+  why: 'Je sleutel is niet geladen, of hij staat niet in je account.'
+  like: 'Je hebt een sleutel, maar het slot kent hem nog niet.'
+  do:
+    - text: 'Kijk of je sleutel geladen is'
+      run: 'ssh-add -l'
+    - text: 'Test je login bij GitHub'
+      run: 'ssh -T git@github.com'
+    - text: 'Zet je publieke sleutel in de instellingen van je account'
+en:
+  say: 'The server doesn''t recognise your SSH key.'
+  why: 'Your key isn''t loaded, or it isn''t in your account.'
+  like: 'You have a key, but the lock doesn''t know it yet.'
+  do:
+    - text: 'Check if your key is loaded'
+      run: 'ssh-add -l'
+    - text: 'Test your login at GitHub'
+      run: 'ssh -T git@github.com'
+    - text: 'Add your public key in your account settings'

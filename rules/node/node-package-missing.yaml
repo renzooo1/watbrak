@@ -1,0 +1,20 @@
+id: node-package-missing
+match: 'Cannot find (module|package) ''(?<package>(@[\w.-]+/)?\w[\w.-]*)(/[^'']*)?'''
+nl:
+  say: 'Je code gebruikt het pakket {package}, maar dat is niet geïnstalleerd.'
+  why: 'Het staat niet in de map node_modules.'
+  like: 'Het recept vraagt om bloem, maar die heb je niet in huis.'
+  do:
+    - text: 'Installeer alles wat het project nodig heeft'
+      run: 'npm install'
+    - text: 'Staat het nog niet in package.json? Voeg het toe'
+      run: 'npm install {package}'
+en:
+  say: 'Your code uses the package {package}, but it isn''t installed.'
+  why: 'It is not in the node_modules folder.'
+  like: 'The recipe asks for flour, but you have none at home.'
+  do:
+    - text: 'Install everything the project needs'
+      run: 'npm install'
+    - text: 'Not in package.json yet? Add it'
+      run: 'npm install {package}'

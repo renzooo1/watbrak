@@ -1,0 +1,4 @@
+Error: listen EADDRINUSE: address already in use :::3000
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+  code: 'EADDRINUSE',
+  port: 3000

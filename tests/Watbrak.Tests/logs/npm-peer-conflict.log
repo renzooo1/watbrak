@@ -1,0 +1,6 @@
+npm error code ERESOLVE
+npm error ERESOLVE unable to resolve dependency tree
+npm error
+npm error Found: react@18.2.0
+npm error Could not resolve dependency:
+npm error peer react@"17.0.2" from react-dom@17.0.2

@@ -1,0 +1,5 @@
+The command could not be loaded, possibly because:
+  * You intended to execute a .NET SDK command:
+      A compatible .NET SDK was not found.
+
+Requested SDK version: 7.0.100

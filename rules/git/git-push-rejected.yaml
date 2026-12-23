@@ -1,0 +1,20 @@
+id: git-push-rejected
+match: '! \[rejected\]\s+(\S+) -> (?<branch>\S+) \((fetch first|non-fast-forward)\)'
+nl:
+  say: 'Je push naar {branch} is geweigerd, want online staat nieuwer werk.'
+  why: 'Daar staan commits die jij nog niet hebt.'
+  like: 'Een collega heeft het document al aangepast. Haal eerst die versie op.'
+  do:
+    - text: 'Haal het nieuwe werk op en zet jouw commits erbovenop'
+      run: 'git pull --rebase'
+    - text: 'Push daarna opnieuw'
+      run: 'git push'
+en:
+  say: 'Your push to {branch} was refused, because there is newer work online.'
+  why: 'It has commits that you don''t have yet.'
+  like: 'A colleague already changed the document. Get that version first.'
+  do:
+    - text: 'Get the new work and put your commits on top'
+      run: 'git pull --rebase'
+    - text: 'Then push again'
+      run: 'git push'

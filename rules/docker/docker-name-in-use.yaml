@@ -1,0 +1,22 @@
+id: docker-name-in-use
+match: 'The container name "/(?<name>[\w.-]+)" is already in use'
+nl:
+  say: 'Er is al een container met de naam {name}.'
+  why: 'Ook een gestopte container houdt zijn naam bezet.'
+  like: 'De kluis is niet in gebruik, maar er hangt nog een naamkaartje op.'
+  do:
+    - text: 'Bekijk de oude container'
+      run: 'docker ps -a --filter name={name}'
+    - text: 'Heb je hem niet meer nodig? Gooi hem weg'
+      run: 'docker rm {name}'
+      warn: 'Verwijdert die container voorgoed'
+en:
+  say: 'There is already a container called {name}.'
+  why: 'A stopped container keeps its name too.'
+  like: 'The locker is not in use, but there is still a name tag on it.'
+  do:
+    - text: 'Look at the old container'
+      run: 'docker ps -a --filter name={name}'
+    - text: 'Don''t need it any more? Throw it away'
+      run: 'docker rm {name}'
+      warn: 'Deletes that container for good'

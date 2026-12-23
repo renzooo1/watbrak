@@ -1,0 +1,22 @@
+id: npm-peer-conflict
+match: 'npm (ERR!|error) code ERESOLVE'
+nl:
+  say: 'Twee pakketten willen elk een andere versie van hetzelfde pakket.'
+  why: 'npm kan er geen kiezen waar ze allebei mee werken.'
+  like: 'Twee huisgenoten delen één thermostaat: de een wil 18 graden, de ander 22.'
+  do:
+    - text: 'Zoek bij ‘Found’ en ‘Could not resolve’ welke twee botsen'
+    - text: 'Kies van één van de twee een versie die past'
+    - text: 'Noodoplossing: sla de controle over'
+      run: 'npm install --legacy-peer-deps'
+      warn: 'Je app kan hierdoor stukgaan'
+en:
+  say: 'Two packages each want a different version of the same package.'
+  why: 'npm can''t pick one that works for both.'
+  like: 'Two housemates share one thermostat: one wants 18 degrees, the other 22.'
+  do:
+    - text: 'Look at ‘Found’ and ‘Could not resolve’ to see which two clash'
+    - text: 'Pick a version of one of them that fits'
+    - text: 'Last resort: skip the check'
+      run: 'npm install --legacy-peer-deps'
+      warn: 'This can break your app'

@@ -1,0 +1,55 @@
+name: watbrak
+description: Explains a failed build in plain language, without AI
+branding:
+  icon: help-circle
+  color: green
+
+inputs:
+  log:
+    description: Path of the log file to explain
+    required: true
+  taal:
+    description: Language of the explanation, nl or en
+    default: en
+
+outputs:
+  explained:
+    description: true if watbrak recognised an error
+    value: ${{ steps.explain.outputs.explained }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Build watbrak
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: dotnet publish src/Watbrak -c Release -o "$RUNNER_TEMP/watbrak" --nologo -v quiet
+
+    - name: Explain the log
+      id: explain
+      shell: bash
+      env:
+        WATBRAK_LOG: ${{ inputs.log }}
+        WATBRAK_TAAL: ${{ inputs.taal }}
+      run: |
+        code=0
+        dotnet "$RUNNER_TEMP/watbrak/watbrak.dll" --taal "$WATBRAK_TAAL" "$WATBRAK_LOG" > "$RUNNER_TEMP/watbrak.txt" || code=$?
+        if [ "$code" -gt 1 ]; then exit "$code"; fi
+
+        token=$(uuidgen 2>/dev/null || echo "watbrak-$RANDOM$RANDOM$RANDOM")
+        echo "::stop-commands::$token"
+        cat "$RUNNER_TEMP/watbrak.txt"
+        echo "::$token::"
+
+        {
+          echo '### watbrak'
+          echo '```text'
+          cat "$RUNNER_TEMP/watbrak.txt"
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+
+        if [ "$code" -eq 0 ]; then echo 'explained=true'; else echo 'explained=false'; fi >> "$GITHUB_OUTPUT"

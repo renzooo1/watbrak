@@ -1,0 +1,26 @@
+id: disk-full
+match: '(?i:no space left on device)'
+nl:
+  say: 'De schijf is vol.'
+  why: 'Er is geen ruimte meer op je computer, of binnen Docker.'
+  like: 'De koelkast is vol, dus de boodschappen passen er niet meer in.'
+  do:
+    - text: 'Kijk waar de ruimte op is'
+      run: 'df -h'
+    - text: 'Kijk hoeveel Docker gebruikt'
+      run: 'docker system df'
+    - text: 'Ruim Docker op'
+      run: 'docker system prune'
+      warn: 'Verwijdert gestopte containers en ongebruikte images'
+en:
+  say: 'The disk is full.'
+  why: 'There is no room left on your computer, or inside Docker.'
+  like: 'The fridge is full, so the groceries don''t fit.'
+  do:
+    - text: 'See where the space ran out'
+      run: 'df -h'
+    - text: 'See how much Docker uses'
+      run: 'docker system df'
+    - text: 'Clean up Docker'
+      run: 'docker system prune'
+      warn: 'Deletes stopped containers and unused images'

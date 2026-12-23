@@ -1,0 +1,22 @@
+id: docker-daemon-down
+match: 'Cannot connect to the Docker daemon|failed to connect to the docker API'
+nl:
+  say: 'Docker staat waarschijnlijk niet aan.'
+  why: 'Het commando werkt wel, maar het krijgt geen contact met Docker zelf.'
+  like: 'De afstandsbediening doet het, maar de tv zit niet in het stopcontact.'
+  do:
+    - text: 'Start Docker Desktop'
+    - text: 'Op Linux'
+      run: 'sudo systemctl start docker'
+    - text: 'Draait Docker al? Kijk of je met de juiste verbonden bent'
+      run: 'docker context ls'
+en:
+  say: 'Docker is probably not running.'
+  why: 'The command works, but it can''t reach Docker itself.'
+  like: 'The remote works, but the TV isn''t plugged in.'
+  do:
+    - text: 'Start Docker Desktop'
+    - text: 'On Linux'
+      run: 'sudo systemctl start docker'
+    - text: 'Is Docker already running? Check that you are connected to the right one'
+      run: 'docker context ls'

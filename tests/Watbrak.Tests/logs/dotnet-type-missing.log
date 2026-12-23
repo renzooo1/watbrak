@@ -1,0 +1,5 @@
+/app/Program.cs(1,1): error CS0246: The type or namespace name 'Foo' could not be found (are you missing a using directive or an assembly reference?) [/app/app.csproj]
+
+Build FAILED.
+
+/app/Program.cs(1,1): error CS0246: The type or namespace name 'Foo' could not be found (are you missing a using directive or an assembly reference?) [/app/app.csproj]

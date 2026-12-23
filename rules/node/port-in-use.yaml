@@ -1,0 +1,18 @@
+id: port-in-use
+match: 'EADDRINUSE.*:(?<port>\d+)'
+nl:
+  say: 'Poort {port} is al bezet door een ander programma.'
+  why: 'Vaak draait je app nog in een ander terminalvenster.'
+  like: 'Je wilt parkeren, maar er staat al een auto op die plek.'
+  do:
+    - text: 'Kijk welk programma de poort gebruikt'
+      run: 'lsof -i :{port}'
+    - text: 'Stop dat programma, of start je app op een andere poort'
+en:
+  say: 'Port {port} is already in use by another program.'
+  why: 'Often your app is still running in another terminal window.'
+  like: 'You want to park, but there is already a car in that spot.'
+  do:
+    - text: 'See which program uses the port'
+      run: 'lsof -i :{port}'
+    - text: 'Stop that program, or start your app on another port'

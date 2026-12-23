@@ -1,0 +1,18 @@
+id: dotnet-port-in-use
+match: 'Failed to bind to address \S+:(?<port>\d+): address already in use'
+nl:
+  say: 'Je .NET-app kan niet starten, want poort {port} is al bezet.'
+  why: 'Vaak draait een eerdere versie van dezelfde app nog.'
+  like: 'Je wilt parkeren, maar je eigen oude auto staat er nog.'
+  do:
+    - text: 'Kijk welk programma de poort gebruikt'
+      run: 'lsof -i :{port}'
+    - text: 'Stop dat programma, of kies een andere poort'
+en:
+  say: 'Your .NET app can''t start, because port {port} is already in use.'
+  why: 'Often an earlier run of the same app is still going.'
+  like: 'You want to park, but your own old car is still there.'
+  do:
+    - text: 'See which program uses the port'
+      run: 'lsof -i :{port}'
+    - text: 'Stop that program, or choose another port'

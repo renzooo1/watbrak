@@ -1,0 +1,16 @@
+id: git-no-upstream
+match: 'The current branch (?<branch>\S+) has no upstream branch'
+nl:
+  say: 'De branch {branch} staat alleen nog op jouw computer.'
+  why: 'Je hebt hem nog niet eerder gepusht.'
+  like: 'Je hebt een brief geschreven, maar er staat nog geen adres op.'
+  do:
+    - text: 'Push hem en koppel hem meteen'
+      run: 'git push --set-upstream origin {branch}'
+en:
+  say: 'The branch {branch} only exists on your computer.'
+  why: 'You haven''t pushed it before.'
+  like: 'You wrote a letter, but there is no address on it yet.'
+  do:
+    - text: 'Push it and link it in one go'
+      run: 'git push --set-upstream origin {branch}'

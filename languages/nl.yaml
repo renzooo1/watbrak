@@ -1,0 +1,26 @@
+like: 'Vergelijk het met: {text}'
+warn: 'Let op: {text}'
+more: 'Ook herkend: {count}. Los eerst deze op, de rest is vaak een gevolg.'
+unknown: 'Deze fout ken ik nog niet.'
+suspect: 'Deze regel lijkt het belangrijkst:'
+nothing: 'Ik zie ook geen regel die op een foutmelding lijkt.'
+fill: '<zelf invullen>'
+help: |-
+  watbrak vertaalt foutmeldingen naar gewone taal.
+
+  Gebruik:
+    <commando> 2>&1 | watbrak [opties]
+    watbrak [opties] <bestand>
+
+  Opties:
+    --kort           Alleen de zin en de eerste stap
+    --taal <taal>    Taal van de uitleg, zoals nl of en (standaard de taal van je systeem)
+    --json           De uitleg als losse velden, voor scripts
+    --rules <map>    Gebruik ook de YAML-regels in deze map; die gaan voor bij hetzelfde id
+    --version        Toon de versie
+    -h, --help       Toon deze hulp
+
+  Exitcodes:
+    0  minstens één fout herkend
+    1  geen fout herkend
+    2  watbrak kon niet draaien

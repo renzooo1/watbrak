@@ -1,0 +1,18 @@
+id: git-not-a-repository
+match: 'fatal: not a git repository'
+nl:
+  say: 'Deze map hoort niet bij een git-project.'
+  why: 'Je staat waarschijnlijk in de verkeerde map.'
+  like: 'Je vraagt naar de geschiedenis van een huis dat nergens geregistreerd staat.'
+  do:
+    - text: 'Ga naar de map van je project'
+    - text: 'Wil je hier een nieuw project beginnen?'
+      run: 'git init'
+en:
+  say: 'This folder is not part of a git project.'
+  why: 'You are probably in the wrong folder.'
+  like: 'You ask for the history of a house that isn''t registered anywhere.'
+  do:
+    - text: 'Go to the folder of your project'
+    - text: 'Want to start a new project here?'
+      run: 'git init'

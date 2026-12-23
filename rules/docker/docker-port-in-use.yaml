@@ -1,0 +1,20 @@
+id: docker-port-in-use
+match: 'Bind for \S+:(?<port>\d+) failed: port is already allocated|exposing port TCP \S+:(?<port>\d+) ->'
+nl:
+  say: 'Docker wil poort {port} gebruiken, maar die is al bezet.'
+  why: 'Een andere container of een ander programma gebruikt hem.'
+  like: 'Je wilt parkeren, maar er staat al een auto op die plek.'
+  do:
+    - text: 'Is het een andere container?'
+      run: 'docker ps --filter publish={port}'
+    - text: 'Of een gewoon programma?'
+      run: 'lsof -i :{port}'
+en:
+  say: 'Docker wants to use port {port}, but it is already taken.'
+  why: 'Another container or program is using it.'
+  like: 'You want to park, but there is already a car in that spot.'
+  do:
+    - text: 'Is it another container?'
+      run: 'docker ps --filter publish={port}'
+    - text: 'Or a normal program?'
+      run: 'lsof -i :{port}'

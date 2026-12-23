@@ -1,0 +1,16 @@
+id: npm-missing-script
+match: 'npm (ERR!|error) Missing script: "(?<script>[^"]+)"'
+nl:
+  say: 'Het npm-script {script} bestaat niet.'
+  why: 'Vaak een typefout, of het script staat niet in package.json.'
+  like: 'Je belt een naam die niet in je telefoon staat.'
+  do:
+    - text: 'Bekijk welke scripts er wel zijn'
+      run: 'npm run'
+en:
+  say: 'The npm script {script} doesn''t exist.'
+  why: 'Often a typo, or the script is not in package.json.'
+  like: 'You are calling a name that isn''t in your phone.'
+  do:
+    - text: 'See which scripts do exist'
+      run: 'npm run'

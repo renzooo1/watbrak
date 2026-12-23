@@ -1,0 +1,18 @@
+id: node-file-missing
+match: 'Cannot find module ''(?<file>(\.|/|[A-Za-z]:\\)[^'']*)'''
+nl:
+  say: 'Node zoekt het bestand {file}, maar dat bestaat niet.'
+  why: 'Het pad klopt niet, of het bestand moet nog gebouwd worden.'
+  like: 'Je staat voor het juiste huisnummer, maar het huis is er nog niet.'
+  do:
+    - text: 'Controleer het pad, ook op hoofdletters'
+    - text: 'Bouw het project, als dit een gebouwd bestand is'
+      run: 'npm run build'
+en:
+  say: 'Node is looking for the file {file}, but it doesn''t exist.'
+  why: 'The path is wrong, or the file still has to be built.'
+  like: 'You are at the right house number, but the house isn''t there yet.'
+  do:
+    - text: 'Check the path, including upper and lower case'
+    - text: 'Build the project, if this is a built file'
+      run: 'npm run build'

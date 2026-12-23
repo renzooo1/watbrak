@@ -1,0 +1,20 @@
+id: nuget-package-missing
+match: 'error NU1101: Unable to find package (?<package>[\w.-]*\w)'
+nl:
+  say: 'NuGet kan het pakket {package} nergens vinden.'
+  why: 'De naam is verkeerd gespeld, of het staat in een bron die je niet hebt ingesteld.'
+  like: 'Je vraagt in de winkel om een boek dat ze niet kennen.'
+  do:
+    - text: 'Zoek de juiste naam'
+      run: 'dotnet package search {package}'
+    - text: 'Bekijk welke bronnen je gebruikt'
+      run: 'dotnet nuget list source'
+en:
+  say: 'NuGet can''t find the package {package} anywhere.'
+  why: 'The name is misspelled, or it is in a source you haven''t set up.'
+  like: 'You ask a shop for a book they have never heard of.'
+  do:
+    - text: 'Search for the right name'
+      run: 'dotnet package search {package}'
+    - text: 'See which sources you use'
+      run: 'dotnet nuget list source'

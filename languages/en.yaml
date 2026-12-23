@@ -1,0 +1,26 @@
+like: 'Compare it to: {text}'
+warn: 'Careful: {text}'
+more: 'Also recognised: {count}. Fix this one first, the rest is often a result of it.'
+unknown: 'I don''t know this error yet.'
+suspect: 'This line looks the most important:'
+nothing: 'I also don''t see a line that looks like an error.'
+fill: '<fill in yourself>'
+help: |-
+  watbrak translates error messages into plain language.
+
+  Usage:
+    <command> 2>&1 | watbrak [options]
+    watbrak [options] <file>
+
+  Options:
+    --kort           Short: only the sentence and the first step
+    --taal <lang>    Language of the explanation, such as nl or en (default: your system language)
+    --json           The explanation as separate fields, for scripts
+    --rules <dir>    Also use the YAML rules in this folder; they win when the id is the same
+    --version        Show the version
+    -h, --help       Show this help
+
+  Exit codes:
+    0  at least one error recognised
+    1  no error recognised
+    2  watbrak could not run

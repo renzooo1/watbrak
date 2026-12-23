@@ -1,0 +1,18 @@
+id: docker-image-missing
+match: 'pull access denied for (?<image>[\w./:-]+), repository does not exist'
+nl:
+  say: 'Docker mag of kan de image {image} niet ophalen.'
+  why: 'De naam klopt niet, of de image is privé en je bent niet ingelogd.'
+  like: 'Het pakketje bestaat niet, of je moet je legitimeren om het mee te krijgen.'
+  do:
+    - text: 'Controleer de naam van de image'
+    - text: 'Is hij privé? Log in'
+      run: 'docker login'
+en:
+  say: 'Docker can''t or may not fetch the image {image}.'
+  why: 'The name is wrong, or the image is private and you aren''t logged in.'
+  like: 'The parcel doesn''t exist, or you need to show ID to collect it.'
+  do:
+    - text: 'Check the name of the image'
+    - text: 'Is it private? Log in'
+      run: 'docker login'

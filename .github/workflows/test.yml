@@ -1,0 +1,40 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Run the tests
+        run: dotnet test
+
+      - name: Explain an example log
+        id: watbrak
+        uses: ./
+        with:
+          log: tests/Watbrak.Tests/logs/port-in-use.log
+          taal: nl
+
+      - name: Check that it was explained
+        shell: bash
+        env:
+          EXPLAINED: ${{ steps.watbrak.outputs.explained }}
+        run: test "$EXPLAINED" = true

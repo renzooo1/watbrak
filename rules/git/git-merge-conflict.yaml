@@ -1,0 +1,22 @@
+id: git-merge-conflict
+match: 'CONFLICT \([^)]+\): Merge conflict in (?<file>.+)'
+nl:
+  say: 'Git weet niet welke versie van {file} het moet bewaren.'
+  why: 'Op beide branches is hetzelfde stuk aangepast.'
+  like: 'Twee mensen hebben dezelfde zin herschreven en jij moet kiezen.'
+  do:
+    - text: 'Open het bestand en kies tussen <<<<<<< en >>>>>>> wat blijft'
+    - text: 'Zeg tegen git dat het is opgelost'
+      run: 'git add {file}'
+    - text: 'Kijk hoe je verdergaat'
+      run: 'git status'
+en:
+  say: 'Git doesn''t know which version of {file} to keep.'
+  why: 'The same part was changed on both branches.'
+  like: 'Two people rewrote the same sentence and you have to choose.'
+  do:
+    - text: 'Open the file and choose what stays between <<<<<<< and >>>>>>>'
+    - text: 'Tell git that it is solved'
+      run: 'git add {file}'
+    - text: 'See how to continue'
+      run: 'git status'

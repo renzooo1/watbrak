@@ -1,0 +1,18 @@
+id: dotnet-project-missing
+match: 'error MSB1003: Specify a project or solution file|Couldn''t find a project to run'
+nl:
+  say: 'In deze map staat geen .NET-project.'
+  why: 'Je staat waarschijnlijk één map te hoog of te laag.'
+  like: 'Je wilt de motor starten, maar je zit nog niet in de auto.'
+  do:
+    - text: 'Ga naar de map met het .csproj-, .sln- of .slnx-bestand'
+    - text: 'Of geef het project zelf mee'
+      run: 'dotnet run --project <pad>'
+en:
+  say: 'There is no .NET project in this folder.'
+  why: 'You are probably one folder too high or too low.'
+  like: 'You want to start the engine, but you aren''t in the car yet.'
+  do:
+    - text: 'Go to the folder with the .csproj, .sln or .slnx file'
+    - text: 'Or name the project yourself'
+      run: 'dotnet run --project <path>'

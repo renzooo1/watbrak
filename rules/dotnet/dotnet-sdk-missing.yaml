@@ -1,0 +1,18 @@
+id: dotnet-sdk-missing
+match: 'Requested SDK version: (?<version>\S+)'
+nl:
+  say: 'Dit project vraagt om .NET SDK {version}, en die heb je niet.'
+  why: 'De versie staat vast in global.json.'
+  like: 'Het spel is voor een andere spelcomputer dan de jouwe.'
+  do:
+    - text: 'Bekijk welke versies je hebt'
+      run: 'dotnet --list-sdks'
+    - text: 'Installeer de gevraagde versie, of pas global.json aan'
+en:
+  say: 'This project asks for .NET SDK {version}, and you don''t have it.'
+  why: 'The version is fixed in global.json.'
+  like: 'The game is for a different console than yours.'
+  do:
+    - text: 'See which versions you have'
+      run: 'dotnet --list-sdks'
+    - text: 'Install the requested version, or change global.json'

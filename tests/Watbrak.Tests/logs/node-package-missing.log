@@ -1,0 +1,7 @@
+node:internal/modules/cjs/loader:1580
+  throw err;
+  ^
+
+Error: Cannot find module '@scope/tools/sub'
+Require stack:
+- /app/index.js
